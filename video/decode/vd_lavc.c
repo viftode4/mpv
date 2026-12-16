@@ -20,6 +20,7 @@
 #include <stdlib.h>
 #include <assert.h>
 #include <stdbool.h>
+#include <stdatomic.h>
 
 #include <libavcodec/avcodec.h>
 #include <libavformat/version.h>
@@ -214,7 +215,7 @@ typedef struct lavc_ctx {
     bool flushing;
     struct lavc_state state;
     const char *decoder;
-    bool hwdec_failed;
+    atomic_bool hwdec_failed;
     bool hwdec_notified;
     bool force_eof;
     int wait_for_keyframe; // max number of frames to wait for keyframe after reset
@@ -242,7 +243,7 @@ typedef struct lavc_ctx {
     // Wrapped AVHWDeviceContext* used for decoding.
     AVBufferRef *hwdec_dev;
 
-    bool hwdec_request_reinit;
+    atomic_bool hwdec_request_reinit;
     int hwdec_fail_count;
 
     struct mp_image_pool *hwdec_swpool;
